@@ -1,0 +1,73 @@
+/* Capa de cuento: tipografías, portada y herramientas */
+:root{--font-title:"IM Fell English",Georgia,serif;--font-body:"Alegreya",Georgia,serif;--font-ui:"Alegreya Sans",system-ui,sans-serif}
+body[data-tema="rosas"]{--font-title:"Berkshire Swash",cursive}
+body[data-tema="sombrerero"]{--font-title:"Henny Penny",cursive}
+body[data-tema="gato"]{--font-title:"Kalam",cursive}
+.hero-kicker,.stat-label,.quote-type{text-transform:none;letter-spacing:0;font-size:1rem}
+.stat{border:2px solid var(--ink);border-radius:14px 4px 16px 5px;rotate:-1.2deg}
+.col-6:nth-child(even) .stat{rotate:1.4deg}
+#tasksList>li:nth-child(odd) .task-card{rotate:-.6deg}
+#tasksList>li:nth-child(even) .task-card{rotate:.7deg}
+.cubierta{position:fixed;inset:0;z-index:1040;overflow:auto;display:flex;padding:1.2rem;background:conic-gradient(var(--wine-deep) 25%,var(--wine-dark) 0 50%,var(--wine-deep) 0 75%,var(--wine-dark) 0) 0 0/90px 90px}
+.cubierta[hidden]{display:none}
+.libro{margin:auto;width:min(30rem,100%);text-align:center;background:var(--paper);color:var(--ink);padding:2rem 1.5rem;border:3px solid var(--ink);border-radius:14rem 14rem 18px 18px;box-shadow:10px 10px 0 var(--gold)}
+.libro h2{font-family:var(--font-title);font-size:clamp(2rem,8vw,3rem);margin:.5rem 0}
+.llave{width:90px;cursor:pointer;background:none;border:0;color:var(--gold)}
+.llave svg{transition:rotate .4s}
+.llave:hover svg,.llave:focus-visible svg{rotate:90deg}
+.herramientas{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));padding-block:2rem}
+.herramientas>div{background:var(--paper);border:2px dashed var(--wine);border-radius:6px 22px;padding:1.2rem}
+.herramientas h3{font-family:var(--font-title)}
+#reloj-te{font-size:3rem;font-family:var(--font-title)}
+.buscador{margin-bottom:1rem}
+.naipe{position:fixed;top:-3rem;z-index:2000;font-size:2rem;pointer-events:none;animation:caer 1.6s ease-in forwards}
+@keyframes caer{to{translate:0 110vh;rotate:540deg}}
+#spotifyMarco iframe{width:100%;border:0;border-radius:12px;margin-top:.8rem}
+@media (prefers-reduced-motion:reduce){.naipe{display:none}.llave svg{transition:none}}
+
+/* Fondos ilustrados por tema */
+:root, body{--fondo:url("../img/madriguera.jpg")}
+body[data-tema="rosas"]{--fondo:url("../img/rosas.jpg")}
+body[data-tema="sombrerero"]{--fondo:url("../img/sombrerero.jpg")}
+body[data-tema="reina"]{--fondo:url("../img/reina.jpg")}
+body[data-tema="gato"]{--fondo:url("../img/gato.jpg")}
+body[data-tema="luna"]{--fondo:url("../img/luna.jpg")}
+body[data-tema="luna"]{--wine:#2f4f7f;--wine-dark:#1f3358;--wine-deep:#132240;--page:#eef2f8;--band:#dfe7f3;--line:#c3d0e6;--por-hacer:#2f4f7f}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--fondo) center/cover;opacity:.35}
+.hero{background-image:linear-gradient(90deg,rgba(10,8,25,.82),rgba(10,8,25,.4)),var(--fondo);background-size:cover;background-position:center}
+.band{background:color-mix(in srgb,var(--band) 78%,transparent)}
+.cubierta{background:var(--fondo) center/cover}
+.mundos{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem}
+.mundos button{width:46px;height:58px;background-size:cover;background-position:center;border:2px solid var(--ink);border-radius:23px 23px 6px 6px}
+.mundos button[aria-pressed="true"]{outline:4px solid var(--gold);translate:0 -5px}
+
+/* Animaciones */
+.libro{position:relative;z-index:1;animation:abrir .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes abrir{from{scale:.2;rotate:-14deg;opacity:0}}
+.cubierta{overflow-x:hidden}
+.cubierta.cayendo{animation:madriguera .8s ease-in forwards;pointer-events:none}
+@keyframes madriguera{to{scale:0;rotate:300deg;border-radius:50%;opacity:0}}
+.flota{position:absolute;width:64px;font-size:3.5rem;color:var(--gold-soft);text-shadow:0 2px 6px #000;left:calc(var(--i)*13% + 1%);top:110%;animation:subir 14s linear calc(var(--i)*-1.7s) infinite}
+@keyframes subir{to{top:-15%;rotate:360deg}}
+.pendulo{position:absolute;top:0;right:3%;width:70px;padding-top:60px;transform-origin:top center;animation:mecer 2.4s ease-in-out infinite alternate}
+.pendulo::before{content:"";position:absolute;top:0;left:50%;height:70px;border-left:3px dotted var(--gold-soft)}
+@keyframes mecer{from{rotate:14deg}to{rotate:-14deg}}
+.play-card{transition:translate .35s,rotate .35s}
+.card-fan:hover .c1{translate:-35px 0;rotate:-8deg}
+.card-fan:hover .c2{translate:0 -22px}
+.card-fan:hover .c3{translate:35px 0;rotate:8deg}
+.pocion{margin-block:.5rem}
+.encogidas .card-text,.encogidas .task-date{display:none}
+.encogidas .task-card{zoom:.82}
+@media (max-width:767px){.pendulo{display:none}}
+@media (prefers-reduced-motion:reduce){.libro,.pendulo,.cubierta.cayendo{animation:none}.flota{display:none}.play-card{transition:none}}
+
+/* Versión más serena: menos efectos, más papel */
+.flota,.pendulo{display:none}
+.libro{animation:abrir .5s ease-out;border-width:2px;border-radius:10rem 10rem 8px 8px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+@keyframes abrir{from{translate:0 20px;opacity:0}}
+.cubierta.cayendo{animation:madriguera .6s ease-in forwards}
+@keyframes madriguera{to{opacity:0;scale:.92}}
+body::before{opacity:.22}
+.stat,.col-6:nth-child(even) .stat,#tasksList>li .task-card{rotate:none}
+.herramientas>div{border:1px solid var(--line);border-radius:8px}

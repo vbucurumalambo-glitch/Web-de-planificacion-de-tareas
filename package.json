@@ -1,0 +1,8 @@
+{
+  "name": "planificador-tareas",
+  "version": "1.0.0",
+  "description": "Proyecto individual: Planificador de Tareas Web (Generation Colombia)",
+  "scripts": {
+    "test": "node tests/run-node.js"
+  }
+}

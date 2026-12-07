@@ -3,54 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Planificador de Tareas con temática del País de las Maravillas: crea, organiza y completa tus proyectos.">
-  <meta name="theme-color" content="#1c1038">
+  <meta name="description" content="Planificador de Tareas con temática de Alicia en el País de las Maravillas: crea, marca como hechas y elimina tus tareas.">
+  <meta name="theme-color" content="#5a1620">
   <title>Planificador de Tareas | País de las Maravillas</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎩%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a1620'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23f7f0e1' font-family='Georgia,serif'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
 
-  <!-- Bootstrap 5 y tipografías -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital@0;1&family=Alegreya+Sans:wght@400;700&family=IM+Fell+English&family=Berkshire+Swash&family=Henny+Penny&family=Kalam:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/maravillas.css">
 </head>
 <body>
 
-  <!-- Partículas doradas y destellos del cursor -->
-  <canvas id="destellos" aria-hidden="true"></canvas>
-
-  <!-- Escena de fondo: madriguera, objetos flotantes y piso de ajedrez -->
-  <div class="escena" aria-hidden="true">
-    <div class="capa" data-depth="0.02"><span class="anillo a1"></span><span class="anillo a2"></span><span class="anillo a3"></span></div>
-    <div class="capa" data-depth="0.05">
-      <span class="flota f1">♠</span><span class="flota f2">♥</span>
-      <span class="flota f3">♣</span><span class="flota f4">♦</span>
-      <span class="flota f5">🍄</span><span class="flota f6">🗝️</span>
-      <span class="flota f7">🫖</span><span class="flota f8">⏰</span>
-      <span class="flota f9">🌹</span><span class="flota f10">🐇</span>
+  <div id="cubierta" class="cubierta" hidden>
+      <span class="flota" style="--i:0" aria-hidden="true"><svg viewBox="0 0 64 64"><path fill="#fff8ea" stroke="#43101a" stroke-width="3" d="M8 24h40v10a20 18 0 0 1-40 0zM48 28c14-2 12 17-3 16M6 58h46"/><path fill="none" stroke="#fff8ea" stroke-width="3" d="M20 18q-6-6 0-14M34 18q-6-6 0-14"/></svg></span>
+      <span class="flota" style="--i:1" aria-hidden="true"><b>♥</b></span>
+      <span class="flota" style="--i:2" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="38" r="22" fill="#fff8ea" stroke="#d9a62e" stroke-width="5"/><path fill="none" stroke="#43101a" stroke-width="3" d="M32 24v14l10 6"/><path fill="none" stroke="#d9a62e" stroke-width="4" d="M32 16V8M26 6h12"/></svg></span>
+      <span class="flota" style="--i:3" aria-hidden="true"><b>♠</b></span>
+      <span class="flota" style="--i:4" aria-hidden="true"><svg viewBox="0 0 64 64"><path fill="#fff8ea" stroke="#43101a" stroke-width="3" d="M8 24h40v10a20 18 0 0 1-40 0zM48 28c14-2 12 17-3 16M6 58h46"/><path fill="none" stroke="#fff8ea" stroke-width="3" d="M20 18q-6-6 0-14M34 18q-6-6 0-14"/></svg></span>
+      <span class="flota" style="--i:5" aria-hidden="true"><b>♦</b></span>
+      <span class="flota" style="--i:6" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="38" r="22" fill="#fff8ea" stroke="#d9a62e" stroke-width="5"/><path fill="none" stroke="#43101a" stroke-width="3" d="M32 24v14l10 6"/><path fill="none" stroke="#d9a62e" stroke-width="4" d="M32 16V8M26 6h12"/></svg></span>
+      <span class="flota" style="--i:7" aria-hidden="true"><b>♣</b></span>
+    <div class="libro">
+      <button type="button" class="llave" data-invitado aria-label="Abrir la puerta como invitado">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="16" r="11"/><path d="M32 27v32M32 47h11M32 57h8"/></svg>
+      </button>
+      <h2>Planificador de Maravillas</h2>
+      <p>Llegas justo a tiempo. ¿Qué vas a hacer hoy?</p>
+      <p class="mb-1">Elige tu mundo</p>
+      <div class="mundos">
+        <button type="button" data-elegir="madriguera" style="background-image:url(img/madriguera.jpg)" aria-label="Estilo Madriguera" title="Madriguera"></button>
+        <button type="button" data-elegir="rosas" style="background-image:url(img/rosas.jpg)" aria-label="Estilo Té de rosas" title="Té de rosas"></button>
+        <button type="button" data-elegir="sombrerero" style="background-image:url(img/sombrerero.jpg)" aria-label="Estilo Sombrerero" title="Sombrerero"></button>
+        <button type="button" data-elegir="reina" style="background-image:url(img/reina.jpg)" aria-label="Estilo Reina" title="Reina"></button>
+        <button type="button" data-elegir="gato" style="background-image:url(img/gato.jpg)" aria-label="Estilo Gato" title="Gato"></button>
+        <button type="button" data-elegir="luna" style="background-image:url(img/luna.jpg)" aria-label="Estilo Luna" title="Luna"></button>
+      </div>
+      <div class="d-grid gap-2">
+        <button type="button" class="btn btn-wine" data-bs-toggle="modal" data-bs-target="#modalCuenta" data-cuenta-modo="ingresar">Iniciar sesión</button>
+        <button type="button" class="btn btn-wine-outline" data-bs-toggle="modal" data-bs-target="#modalCuenta" data-cuenta-modo="crear">Registrarme</button>
+        <button type="button" class="btn btn-link" data-invitado>Entrar como invitado</button>
+      </div>
     </div>
-    <div class="piso"></div>
   </div>
 
-  <!-- Barra de navegación -->
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top barra">
+  <nav class="navbar navbar-expand-md navbar-dark sticky-top site-nav">
     <div class="container">
-      <a class="navbar-brand marca" href="#inicio">🎩 Planificador <span>de Maravillas</span></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
-              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+      <a class="navbar-brand" href="#inicio">
+        <svg class="brand-hat" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <ellipse cx="16" cy="25" rx="13" ry="3.5" fill="#f7f0e1"/>
+          <path d="M8.5 25 L10 6.5 H22 L23.5 25 Z" fill="#f7f0e1"/>
+          <rect x="9" y="17.5" width="14" height="4.5" fill="#7a1f2b"/>
+          <rect x="16.2" y="15.2" width="5" height="6.6" rx="0.8" fill="#d9b86a" transform="rotate(8 18.7 18.5)"/>
+        </svg>
+        <span>Planificador de Tareas</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+              aria-controls="mainMenu" aria-expanded="false" aria-label="Abrir el menú">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="collapse navbar-collapse" id="menuPrincipal">
-        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="#te">Hora del té</a></li>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="#nueva-tarea">Nueva tarea</a></li>
           <li class="nav-item"><a class="nav-link" href="#mis-tareas">Mis tareas</a></li>
-          <li class="nav-item d-flex flex-wrap align-items-center gap-2 mt-2 mt-lg-0">
-            <button id="musicToggleBtn" class="btn btn-sm btn-musica" type="button" aria-pressed="false">🎵 Música</button>
-            <select id="trackSelect" class="form-select form-select-sm selector-pista" aria-label="Elegir melodía">
-              <option value="3" selected>Piano sereno</option>
+          <li class="nav-item"><a class="nav-link" href="#hora-del-te">Hora del té</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tu-musica">Tu música</a></li>
+          <li class="nav-item ms-md-3 my-2 my-md-0">
+            <select id="temaSelect" class="form-select form-select-sm theme-select" aria-label="Elegir tema de color">
+              <option value="madriguera">Madriguera</option>
+              <option value="rosas">Té de rosas</option>
+              <option value="sombrerero">Medianoche del Sombrerero</option>
+              <option value="reina">Reina de Corazones</option>
+              <option value="gato">Bosque del Gato</option>
+              <option value="luna">Biblioteca de la Luna</option>
+            </select>
+          </li>
+          <li class="nav-item ms-md-2">
+            <button type="button" id="cuentaBtn" class="btn btn-sm btn-gold" data-bs-toggle="modal" data-bs-target="#modalCuenta">Entrar</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="inicio" class="hero portada">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-md-7">
+          <p class="hero-kicker">Tu madriguera de ideas</p>
+          <h1>Planificador de Tareas</h1>
+          <p class="hero-lead">Cae por la madriguera y organiza tus tareas. Cada gran proyecto empieza con una cosa pequeña: anótala, ponle fecha y avanza paso a paso.</p>
+          <p class="hero-today" id="todayLabel"></p>
+
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <button type="button" class="btn btn-gold solo-visitante" data-bs-toggle="modal" data-bs-target="#modalCuenta" data-cuenta-modo="ingresar">Iniciar sesión</button>
+            <button type="button" class="btn btn-outline-cream solo-visitante" data-bs-toggle="modal" data-bs-target="#modalCuenta" data-cuenta-modo="crear">Crear cuenta</button>
+            <a href="#nueva-tarea" class="btn btn-gold solo-sesion d-none">Crear una tarea</a>
+            <a href="#mis-tareas" class="btn btn-outline-cream">Ver mis tareas</a>
+          </div>
+
+          <div class="player" role="group" aria-label="Música ambiental">
+            <button id="musicToggleBtn" type="button" class="btn btn-sm btn-cream" aria-pressed="false">Poner música</button>
+            <select id="trackSelect" class="form-select form-select-sm" aria-label="Elegir melodía">
+              <option value="7" selected>Lluvia en la ventana</option>
+              <option value="8">Té de media tarde</option>
+              <option value="9">Jardín dormido</option>
+              <option value="10">Luz de farol</option>
+              <option value="11">Página en blanco</option>
+              <option value="12">Nubes lentas</option>
+              <option value="13">Reloj sin prisa</option>
+              <option value="14">Bosque en calma</option>
+              <option value="15">Rosas al amanecer</option>
+              <option value="16">Carta guardada</option>
+              <option value="17">Río de luna</option>
+              <option value="18">Buenas noches, Alicia</option>
+              <option value="3">Piano sereno</option>
               <option value="4">Piano alegre</option>
               <option value="5">Violín soñador</option>
               <option value="6">Violín festivo</option>
@@ -58,219 +128,258 @@
               <option value="1">Madriguera</option>
               <option value="2">Jardín de rosas</option>
             </select>
-            <input id="volumeRange" type="range" class="form-range volumen" min="0" max="100" value="35" aria-label="Volumen">
-          </li>
-        </ul>
+            <input id="volumeRange" type="range" class="form-range" min="0" max="100" value="35" aria-label="Volumen">
+          </div>
+        </div>
+
+        <div class="col-md-5 d-none d-md-block" aria-hidden="true">
+          <div class="card-fan">
+            <div class="play-card c1" data-corner="7&#9827;">&#9827;</div>
+            <div class="play-card c2" data-corner="Q&#9829;">&#9829;</div>
+            <div class="play-card c3" data-corner="A&#9830;">&#9830;</div>
+          </div>
+          <p class="fan-caption">¡Llego tarde, llego tarde!</p>
+        </div>
       </div>
     </div>
-  </nav>
+    <div class="pendulo" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="38" r="22" fill="#fff8ea" stroke="#d9a62e" stroke-width="5"/><path fill="none" stroke="#43101a" stroke-width="3" d="M32 24v14l10 6"/><path fill="none" stroke="#d9a62e" stroke-width="4" d="M32 16V8M26 6h12"/></svg></div>
+    <div class="checker" aria-hidden="true"></div>
+  </header>
+
+  <noscript>
+    <div class="container pt-4">
+      <div class="alert alert-warning mb-0">Esta página necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a cargarla.</div>
+    </div>
+  </noscript>
 
   <main>
-    <!-- HERO -->
-    <section id="inicio" class="hero">
-      <div class="container">
-        <div class="row align-items-center gy-5 gx-lg-5">
-          <div class="col-lg-7 text-center text-lg-start revelar">
-            <p class="etiqueta">Tu madriguera de ideas</p>
-            <h1 class="titulo-hero">Cae por la madriguera y <em>organiza tus maravillas</em></h1>
-            <p class="lead texto-suave">Cada gran proyecto empieza con una pequeña tarea. Anótala, ponle fecha y
-              avanza paso a paso. Aquí hasta lo imposible cabe en tu lista.</p>
-            <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
-              <a href="#nueva-tarea" class="btn btn-dorado btn-lg">✨ Crear nueva aventura</a>
-              <a href="#mis-tareas" class="btn btn-contorno btn-lg">Ver mis tareas</a>
-            </div>
-          </div>
+    <section class="container summary" aria-label="Resumen de tareas">
+      <div class="row g-3">
+        <div class="col-6 col-md-3"><div class="stat"><span class="stat-number" id="statTotal">0</span><span class="stat-label">Total</span></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><span class="stat-number" id="statPorHacer">0</span><span class="stat-label">Por hacer</span></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><span class="stat-number" id="statEnProgreso">0</span><span class="stat-label">En progreso</span></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><span class="stat-number" id="statDone">0</span><span class="stat-label">Hechas</span></div></div>
+      </div>
+      <div class="progress progress-themed mt-3" role="progressbar" aria-label="Avance general" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+      </div>
+      <p class="progress-text" id="progressText">Todavía no hay tareas.</p>
+    </section>
 
-          <!-- Rueda 3D de cartas -->
-          <div class="col-lg-5 revelar">
-            <div class="escenario-3d" aria-hidden="true">
-              <div class="rueda">
-                <div class="carta-3d c1"><b>♥</b><span>Sueña</span><b>♥</b></div>
-                <div class="carta-3d c2"><b>♦</b><span>Crea</span><b>♦</b></div>
-                <div class="carta-3d c3"><b>♠</b><span>Avanza</span><b>♠</b></div>
-                <div class="carta-3d c4"><b>♣</b><span>Logra</span><b>♣</b></div>
+    <div class="container pb-5">
+      <div class="row g-4">
+
+        <section id="nueva-tarea" class="col-lg-5" aria-labelledby="titulo-form">
+          <div class="panel panel-form">
+            <h2 id="titulo-form" class="section-title">Nueva tarea</h2>
+            <p class="section-note">Un frasco dice «Bébeme». Tú solo escribe tu próxima aventura.</p>
+
+            <div id="formAlert" class="alert alert-danger form-alert d-none" role="alert" tabindex="-1">
+              <div class="form-alert-text">
+                <p id="formAlertTitle" class="form-alert-title">Revisa estos campos</p>
+                <ul id="formAlertList"></ul>
               </div>
+              <button type="button" id="formAlertClose" class="btn-close" aria-label="Cerrar aviso"></button>
             </div>
+
+            <form id="newTaskForm" novalidate>
+              <div class="mb-3">
+                <label for="newTaskNameInput" class="form-label">Nombre</label>
+                <input type="text" id="newTaskNameInput" class="form-control" maxlength="60"
+                       placeholder="Ej: Entregar el taller de Java" autocomplete="off" aria-describedby="nameFeedback">
+                <div id="nameFeedback" class="invalid-feedback"></div>
+              </div>
+
+              <div class="mb-3">
+                <label for="newTaskDescriptionInput" class="form-label">Descripción</label>
+                <textarea id="newTaskDescriptionInput" class="form-control" rows="3" maxlength="200"
+                          placeholder="¿Qué hay que hacer exactamente?" aria-describedby="descriptionFeedback"></textarea>
+                <div id="descriptionFeedback" class="invalid-feedback"></div>
+              </div>
+
+              <div class="mb-3">
+                <label for="newTaskDateInput" class="form-label">Fecha de entrega</label>
+                <input type="date" id="newTaskDateInput" class="form-control" aria-describedby="dateFeedback">
+                <div id="dateFeedback" class="invalid-feedback"></div>
+              </div>
+
+              <div class="mb-4">
+                <label for="newTaskStatusSelect" class="form-label">Estado</label>
+                <select id="newTaskStatusSelect" class="form-select" aria-describedby="statusFeedback">
+                  <option value="" selected>Selecciona un estado</option>
+                  <option value="PORHACER">Por hacer</option>
+                  <option value="ENPROGRESO">En progreso</option>
+                  <option value="DONE">Hecha</option>
+                </select>
+                <div id="statusFeedback" class="invalid-feedback"></div>
+              </div>
+
+              <button type="submit" class="btn btn-wine w-100">Guardar tarea</button>
+            </form>
           </div>
-        </div>
+        </section>
+
+        <section id="mis-tareas" class="col-lg-7" aria-labelledby="titulo-lista">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+            <h2 id="titulo-lista" class="section-title mb-0">Mis tareas</h2>
+            <span id="taskCount" class="task-count" aria-live="polite"></span>
+          </div>
+
+          <button type="button" id="pocionBtn" class="btn btn-sm btn-wine-outline pocion" aria-pressed="false">Bébeme: encoger tareas</button>
+          <input type="search" id="buscador" class="form-control buscador mt-2" placeholder="Buscar una tarea" aria-label="Buscar una tarea">
+          <div id="taskFilters" class="filters" role="group" aria-label="Filtrar tareas por estado">
+            <button type="button" class="filter-btn active" data-filter="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="filter-btn" data-filter="PORHACER" aria-pressed="false">Por hacer</button>
+            <button type="button" class="filter-btn" data-filter="ENPROGRESO" aria-pressed="false">En progreso</button>
+            <button type="button" class="filter-btn" data-filter="DONE" aria-pressed="false">Hechas</button>
+          </div>
+
+          <ul id="tasksList" class="list-unstyled row row-cols-1 row-cols-md-2 row-cols-lg-1 row-cols-xl-2 g-3 mb-0"></ul>
+
+          <p id="emptyMessage" class="empty-message d-none"></p>
+        </section>
+
       </div>
+    </div>
+
+    <section class="container herramientas" aria-label="Herramientas">
+      <div><h3>Tiempo de concentración</h3><p id="reloj-te">25:00</p>
+        <button type="button" id="teBtn" class="btn btn-wine">Empezar</button>
+        <button type="button" id="teReiniciar" class="btn btn-wine-outline">Reiniciar</button></div>
+      <div><h3>¿Por cuál empiezo?</h3><p id="cartaTexto" aria-live="polite">Saca una carta y la Reina elige por ti.</p>
+        <button type="button" id="cartaBtn" class="btn btn-wine">Sacar carta</button></div>
+      <div><h3>Guarda tus tareas</h3><p>Descarga una copia en tu dispositivo.</p>
+        <button type="button" id="copiaBtn" class="btn btn-wine-outline">Descargar copia</button></div>
     </section>
 
-    <!-- RESUMEN -->
-    <section class="resumen" aria-label="Resumen de tareas">
-      <div class="container revelar">
-        <div class="row g-3 text-center">
-          <div class="col-6 col-md-3"><div class="dato tilt"><span id="statTotal">0</span><small>Total</small></div></div>
-          <div class="col-6 col-md-3"><div class="dato tilt"><span id="statPendiente">0</span><small>Pendientes</small></div></div>
-          <div class="col-6 col-md-3"><div class="dato tilt"><span id="statProgreso">0</span><small>En progreso</small></div></div>
-          <div class="col-6 col-md-3"><div class="dato tilt"><span id="statCompletada">0</span><small>Completadas</small></div></div>
-        </div>
-        <div class="progress barra-avance mt-4" role="progressbar" aria-label="Avance general" aria-valuemin="0" aria-valuemax="100">
-          <div id="avanceBar" class="progress-bar" style="width: 0%">0%</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HORA DEL TÉ: reloj y frases -->
-    <section id="te" class="seccion">
+    <section id="hora-del-te" class="band">
       <div class="container">
-        <h2 class="titulo-seccion text-center revelar">Hora del té</h2>
-        <p class="text-center texto-suave mb-5 revelar">Aquí siempre es buen momento para animarte.</p>
-        <div class="row gy-5 gx-lg-5 align-items-center justify-content-center">
-          <div class="col-md-5 col-lg-4 text-center revelar">
-            <div class="reloj tilt" role="img" aria-label="Reloj con la hora actual">
+        <h2 class="section-title text-center">Hora del té</h2>
+        <p class="section-note text-center mb-4">Aquí siempre es buen momento para animarte.</p>
+        <div class="row align-items-center justify-content-center gy-4 gx-lg-5">
+          <div class="col-8 col-sm-6 col-md-4 col-lg-3 text-center">
+            <div class="clock" role="img" aria-label="Reloj con la hora actual">
               <svg viewBox="0 0 200 200" width="100%">
-                <circle cx="100" cy="100" r="94" class="reloj-borde"/>
-                <circle cx="100" cy="100" r="84" class="reloj-cara"/>
-                <g id="relojMarcas"></g>
-                <line id="manecillaHora" x1="100" y1="100" x2="100" y2="58" class="mano mano-h"/>
-                <line id="manecillaMin" x1="100" y1="100" x2="100" y2="38" class="mano mano-m"/>
-                <line id="manecillaSeg" x1="100" y1="112" x2="100" y2="30" class="mano mano-s"/>
-                <circle cx="100" cy="100" r="6" class="reloj-centro"/>
+                <circle cx="100" cy="100" r="95" class="clock-rim"/>
+                <circle cx="100" cy="100" r="85" class="clock-face"/>
+                <g id="clockMarks"></g>
+                <line id="hourHand" x1="100" y1="100" x2="100" y2="58" class="hand hand-hour"/>
+                <line id="minuteHand" x1="100" y1="100" x2="100" y2="36" class="hand hand-minute"/>
+                <line id="secondHand" x1="100" y1="110" x2="100" y2="28" class="hand hand-second"/>
+                <circle cx="100" cy="100" r="5.5" class="clock-center"/>
               </svg>
             </div>
-            <p class="mt-3 texto-suave" id="horaTexto">Cargando la hora…</p>
+            <p class="clock-text" id="clockText"></p>
           </div>
-          <div class="col-md-7 col-lg-6 revelar">
-            <article class="frase-card tilt" id="fraseCard">
-              <span class="frase-tipo" id="fraseTipo">Ánimo</span>
-              <blockquote class="frase-texto" id="fraseTexto">Cargando una idea maravillosa…</blockquote>
-              <button id="nuevaFraseBtn" class="btn btn-sm btn-contorno" type="button">🔄 Otra frase</button>
+          <div class="col-md-7 col-lg-6">
+            <article class="quote-card">
+              <span class="quote-type" id="quoteType"></span>
+              <blockquote class="quote-text" id="quoteText"></blockquote>
+              <button id="newQuoteBtn" type="button" class="btn btn-sm btn-wine-outline">Otra frase</button>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FORMULARIO -->
-    <section id="nueva-tarea" class="seccion">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-8 col-xl-7">
-            <h2 class="titulo-seccion text-center revelar">Nueva tarea</h2>
-            <p class="text-center texto-suave mb-4 revelar">Un frasco dice «Bébeme». Tú solo escribe tu próxima aventura. 🧪</p>
-
-            <!-- Alerta de error (oculta al inicio) -->
-            <div id="formAlert" class="alert alert-danger d-none" role="alert" aria-live="assertive">
-              <strong>¡Ups, algo falta en el sombrero! 🎩</strong>
-              <ul id="formAlertList" class="mb-0 mt-2"></ul>
-            </div>
-
-            <form id="taskForm" class="formulario revelar" novalidate>
-              <div class="mb-3">
-                <label for="newTaskNameInput" class="form-label">Nombre de la tarea</label>
-                <input type="text" id="newTaskNameInput" class="form-control" maxlength="60" placeholder="Ej: Terminar el informe de la clase">
-                <div class="invalid-feedback">El nombre no puede estar vacío.</div>
-              </div>
-
-              <div class="mb-3">
-                <label for="newTaskDescriptionInput" class="form-label">Descripción</label>
-                <textarea id="newTaskDescriptionInput" class="form-control" rows="3" maxlength="200" placeholder="¿Qué necesitas hacer exactamente?"></textarea>
-                <div class="invalid-feedback">La descripción no puede estar vacía.</div>
-              </div>
-
-              <div class="row g-3 mb-4">
-                <div class="col-sm-6">
-                  <label for="newTaskDateInput" class="form-label">Fecha de entrega</label>
-                  <input type="date" id="newTaskDateInput" class="form-control">
-                  <div class="invalid-feedback">Selecciona una fecha de entrega.</div>
-                </div>
-                <div class="col-sm-6">
-                  <label for="newTaskStatusSelect" class="form-label">Estado</label>
-                  <select id="newTaskStatusSelect" class="form-select">
-                    <option value="" selected>Elige una opción…</option>
-                    <option value="pendiente">Pendiente</option>
-                    <option value="progreso">En progreso</option>
-                    <option value="completada">Completada</option>
-                  </select>
-                  <div class="invalid-feedback">Debes seleccionar un estado.</div>
-                </div>
-              </div>
-
-              <button type="submit" class="btn btn-dorado btn-lg w-100">🗝️ Guardar tarea</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- LISTA Y TARJETAS -->
-    <section id="mis-tareas" class="seccion">
-      <div class="container">
-        <h2 class="titulo-seccion text-center revelar">Mis tareas</h2>
-        <p class="text-center texto-suave mb-4 revelar">Filtra por estado y elige cómo verlas.</p>
-
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-          <ul class="nav nav-pills filtros" id="filtroTareas">
-            <li class="nav-item"><button class="nav-link active" data-filtro="todas" type="button">Todas</button></li>
-            <li class="nav-item"><button class="nav-link" data-filtro="pendiente" type="button">♥ Pendientes</button></li>
-            <li class="nav-item"><button class="nav-link" data-filtro="progreso" type="button">♦ En progreso</button></li>
-            <li class="nav-item"><button class="nav-link" data-filtro="completada" type="button">♠ Completadas</button></li>
-          </ul>
-          <div class="btn-group" role="group" aria-label="Cambiar vista">
-            <button type="button" id="vistaTarjetasBtn" class="btn btn-contorno active">▦ Tarjetas</button>
-            <button type="button" id="vistaListaBtn" class="btn btn-contorno">☰ Lista</button>
-          </div>
-        </div>
-
-        <!-- Componente: tarjetas de tarea -->
-        <div id="taskCards" class="row g-4"></div>
-
-        <!-- Componente: lista de tareas -->
-        <ul id="taskList" class="list-group lista-tareas d-none"></ul>
-
-        <p id="listaVacia" class="vacio d-none">Aún no hay tareas por aquí. ¡Crea la primera y empieza a soñar! 🌙</p>
-      </div>
-    </section>
-  </main>
-
-  <!-- TU MÚSICA -->
-  <section id="tu-musica" class="seccion">
-    <div class="container">
-      <h2 class="titulo-seccion text-center revelar">Tu música</h2>
-      <p class="text-center texto-suave mb-4 revelar">Escucha tus canciones favoritas mientras planeas tus tareas.</p>
+    <section id="tu-musica" class="container py-5">
+      <h2 class="section-title text-center">Tu música</h2>
+      <p class="section-note text-center mb-4">Escucha tus canciones favoritas mientras planeas tus tareas.</p>
       <div class="row justify-content-center">
-        <div class="col-lg-8 revelar">
-          <div class="formulario">
-            <p class="mb-3">Abre tus artistas y bandas sonoras en Spotify:</p>
+        <div class="col-lg-8">
+          <div class="panel">
+            <p class="mb-3">Pianos para trabajar con calma</p>
             <div class="d-flex flex-wrap gap-2 mb-4">
-              <a class="btn btn-contorno" target="_blank" rel="noopener noreferrer"
-                 href="https://open.spotify.com/search/Taylor%20Swift">🎤 Taylor Swift</a>
-              <a class="btn btn-contorno" target="_blank" rel="noopener noreferrer"
-                 href="https://open.spotify.com/search/Alice%20in%20Wonderland%20soundtrack">🎩 Alicia en el País de las Maravillas</a>
+              <button type="button" class="btn btn-wine-outline" data-piano="7" aria-pressed="false">Lluvia en la ventana</button>
+              <button type="button" class="btn btn-wine-outline" data-piano="8" aria-pressed="false">Té de media tarde</button>
+              <button type="button" class="btn btn-wine-outline" data-piano="9" aria-pressed="false">Jardín dormido</button>
+              <button type="button" class="btn btn-wine-outline" data-piano="10" aria-pressed="false">Luz de farol</button>
+              <button type="button" class="btn btn-wine-outline" data-piano="11" aria-pressed="false">Página en blanco</button>
+              <button type="button" class="btn btn-wine-outline" data-piano="12" aria-pressed="false">Nubes lentas</button>
+              <button type="button" class="btn btn-wine-outline" data-piano="13" aria-pressed="false">Reloj sin prisa</button>
+              <button type="button" class="btn btn-wine-outline" data-piano="14" aria-pressed="false">Bosque en calma</button>
+              <button type="button" class="btn btn-wine-outline" data-piano="15" aria-pressed="false">Rosas al amanecer</button>
+              <button type="button" class="btn btn-wine-outline" data-piano="16" aria-pressed="false">Carta guardada</button>
+              <button type="button" class="btn btn-wine-outline" data-piano="17" aria-pressed="false">Río de luna</button>
+              <button type="button" class="btn btn-wine-outline" data-piano="18" aria-pressed="false">Buenas noches, Alicia</button>
             </div>
-            <label for="archivoMusica" class="form-label">O reproduce un archivo de audio de tu computador</label>
-            <input type="file" id="archivoMusica" class="form-control" accept="audio/*">
-            <p id="nombrePista" class="small texto-suave mt-2 mb-2"></p>
+            <label for="spotifyEnlace" class="form-label">Pega un enlace de Spotify para escucharlo aquí</label>
+            <div class="input-group"><input type="url" id="spotifyEnlace" class="form-control" placeholder="https://open.spotify.com/playlist/…">
+              <button type="button" id="spotifyBtn" class="btn btn-wine">Cargar</button></div>
+            <div id="spotifyMarco" class="mb-4"></div>
+            <label for="archivoMusica" class="form-label">O elige canciones de tu dispositivo</label>
+            <input type="file" id="archivoMusica" class="form-control" accept="audio/*" multiple>
+            <p id="nombrePista" class="small text-muted mt-2 mb-2"></p>
             <audio id="audioPropio" class="w-100" controls hidden></audio>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <footer class="pie">
+  <footer class="site-footer">
     <div class="container text-center">
-      <p class="mb-1">“Empieza por donde estás, usa lo que tienes y sigue avanzando.”</p>
-
-      <p class="autora-pie">Autora: <strong>Valentina Bucuru Malambo</strong></p>
-
-      <small>Planificador de Tareas · 2026</small>
+      <p class="footer-quote">«Empieza por donde estás, usa lo que tienes y sigue avanzando.»</p>
+      <small>Planificador de Tareas · Proyecto individual · Valentina Bucuru Malambo · 2026</small>
     </div>
   </footer>
 
-  <!-- Toast de confirmación -->
+  <div class="modal fade" id="modalCuenta" tabindex="-1" aria-labelledby="cuentaTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="cuentaTitulo">Entra a la madriguera</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div id="cuentaAlerta" class="alert alert-danger d-none" role="alert"></div>
+
+          <form id="cuentaForm" novalidate>
+            <div class="mb-3" id="grupoNombre">
+              <label for="cuentaNombre" class="form-label">Nombre</label>
+              <input type="text" id="cuentaNombre" class="form-control" maxlength="40" autocomplete="name">
+            </div>
+            <div class="mb-3">
+              <label for="cuentaCorreo" class="form-label">Correo</label>
+              <input type="email" id="cuentaCorreo" class="form-control" autocomplete="email">
+            </div>
+            <div class="mb-3">
+              <label for="cuentaClave" class="form-label">Contraseña</label>
+              <input type="password" id="cuentaClave" class="form-control" autocomplete="current-password">
+              <div class="form-text">Mínimo 6 caracteres.</div>
+            </div>
+            <button type="submit" id="cuentaEnviar" class="btn btn-wine w-100">Entrar</button>
+            <button type="button" id="cuentaCambiar" class="btn btn-link w-100 mt-2"></button>
+          </form>
+
+          <div id="vistaPerfil" class="d-none">
+            <p class="mb-1">Cuenta: <strong id="perfilCorreo"></strong></p>
+            <p class="small text-muted">Tus tareas se guardan aparte de las de otros usuarios en este navegador.</p>
+            <button type="button" id="cerrarSesionBtn" class="btn btn-wine-outline w-100">Cerrar sesión</button>
+          </div>
+
+          <p class="small text-muted mt-3 mb-0">Es una cuenta de demostración: los datos quedan solo en este navegador, no en un servidor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-container position-fixed bottom-0 end-0 p-3">
-    <div id="toastOk" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
-      <div class="d-flex">
-        <div class="toast-body" id="toastTexto">Tarea guardada.</div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+    <div id="appToast" class="toast app-toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex align-items-center">
+        <div id="appToastText" class="toast-body"></div>
+        <button type="button" class="btn-close me-3" data-bs-dismiss="toast" aria-label="Cerrar"></button>
       </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/taskManager.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/musica.js"></script>
+  <script src="js/ambiente.js"></script>
+  <script src="js/usuarios.js"></script>
   <script src="js/index.js"></script>
+  <script src="js/extras.js"></script>
 </body>
 </html>
