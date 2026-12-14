@@ -2,13 +2,13 @@
 
 ## 1. Descripción del proyecto
 
-Planificador de Tareas es una aplicación web responsive construida con HTML5, Bootstrap 5 y JavaScript, con ambientación de Alicia en el País de las Maravillas (cartas, tablero de ajedrez, reloj de la hora del té, frases y música ambiental). Permite registrar tareas con nombre, descripción, fecha de entrega y estado, validar los datos antes de guardarlos, marcar una tarea como hecha (y desmarcarla) y eliminarla. Las tareas se guardan en el `localStorage` del navegador, por lo que siguen ahí al recargar o volver a abrir la página.
+Planificador de Tareas es una aplicación web responsive construida con HTML5, Bootstrap 5 y JavaScript, con un backend en Spring Boot y PostgreSQL, y con ambientación de Alicia en el País de las Maravillas (cartas, tablero de ajedrez, reloj de la hora del té, frases y música ambiental). Permite registrar tareas con nombre, descripción, fecha de entrega y estado, validar los datos antes de guardarlos, marcar una tarea como hecha (y desmarcarla) y eliminarla. Las tareas se guardan en la base de datos; si el servidor está apagado, la página avisa y usa el `localStorage` del navegador.
 
 La fecha de entrega no acepta días anteriores a hoy, los errores aparecen en una alerta y también junto a cada campo, y las tareas vencidas y no terminadas se marcan como "Vencida". La interfaz se adapta a celular, tableta y computador: en pantallas grandes el formulario queda a la izquierda y la lista a la derecha; en pantallas pequeñas se apilan.
 
-Al abrir la página aparece una portada con acceso a **Iniciar sesión** y **Crear cuenta**. Cada usuario guarda sus tareas por separado y puede elegir entre seis temas de color (Madriguera, Té de rosas, Medianoche del Sombrerero, Reina de Corazones Bosque del Gato y Biblioteca de la Luna). Es una cuenta de demostración: los datos quedan solo en el navegador, no hay servidor.
+Al abrir la página aparece una portada con acceso a **Iniciar sesión** y **Crear cuenta**, o se puede entrar como invitado. Cada usuario guarda su board por separado y puede elegir entre seis temas de color (Madriguera, Té de rosas, Medianoche del Sombrerero, Reina de Corazones, Bosque del Gato y Biblioteca de la Luna). Las cuentas son de demostración y quedan solo en el navegador. Con el servidor encendido, las tareas de la base de datos son las mismas para todos los usuarios; sin servidor, cada usuario tiene las suyas y el invitado ve cinco tareas de ejemplo.
 
-**Autora:** Valentina Bucuru Malambo
+**Autora:** Valentina Bucurú Malambo
 
 ## 2. Trello
 
@@ -21,6 +21,8 @@ Al abrir la página aparece una portada con acceso a **Iniciar sesión** y **Cre
 ## 4. Demo
 
 [Proyecto publicado en GitHub Pages](https://vbucurumalambo-glitch.github.io/Web-de-planificacion-de-tareas/)
+
+La demo no tiene el backend publicado, así que allí las tareas se guardan en el navegador.
 
 ## Qué incluye cada tarea
 
@@ -40,7 +42,13 @@ Al abrir la página aparece una portada con acceso a **Iniciar sesión** y **Cre
 - Tarea 7: botón "Mark As Done" (`done-button`), `data-task-id` en cada tarea, `getTaskById()` y un único listener en la lista.
 - Tarea 8: métodos `save()` y `load()` con `JSON.stringify`, `JSON.parse` y `localStorage` (claves `tasks` y `currentId`).
 
-**Más herramientas:** portada con inicio de sesión, registro o modo invitado; buscador; temporizador de 25 minutos; carta al azar; copia en JSON; Spotify y varias canciones del dispositivo.
+**Sprint 4**
+- Tarea 9: backend con Spring Boot, Spring Data JPA y PostgreSQL (base `tasks_db`), API REST en `/api/tasks` (GET, POST, PUT, DELETE), validaciones y CORS.
+- Reto adicional: el frontend usa Fetch API para cargar, crear, actualizar y eliminar tareas en la base de datos.
+
+**País de las Maravillas:** cuestionario de la Oruga (lo pendiente se vuelve tarea y lo que quieres realizar va al board), botella de retos creativos, tres naipes para inventar ideas y un visual board con notas, imágenes del dispositivo, pines e imágenes de Pinterest (pegando el enlace, arrastrando o con Ctrl + V) que se arrastran y poderes (crecer, encoger, desvanecer, revolver y eliminar). El board se guarda por usuario.
+
+**Más herramientas:** portada con inicio de sesión, registro o modo invitado; buscador; temporizador de 25 minutos; carta al azar; copia en JSON; Spotify con favoritas guardadas por usuario (suena completo si tienes la sesión de Spotify abierta en el navegador), tablero de inspiración de Pinterest y varias canciones del dispositivo.
 
 ## Estados de una tarea
 
@@ -54,6 +62,10 @@ Al abrir la página aparece una portada con acceso a **Iniciar sesión** y **Cre
 
 ```
 Planificador-Tareas/
+├── backend/
+│   ├── src/
+│   └── pom.xml
+├── database/
 ├── css/
 │   ├── styles.css
 │   └── maravillas.css
@@ -65,7 +77,9 @@ Planificador-Tareas/
 │   ├── usuarios.js
 │   ├── musica.js
 │   ├── ambiente.js
-│   └── extras.js
+│   ├── extras.js
+│   ├── juegos.js
+│   └── spotify.js
 ├── tests/
 ├── package.json
 ├── index.html
@@ -83,4 +97,11 @@ Están en la carpeta `tests/` y cubren `TaskManager` (agregar, buscar, eliminar,
 
 ## Cómo ejecutarlo
 
-No necesita instalación. Descarga el repositorio y abre `index.html` en el navegador (requiere internet para cargar Bootstrap desde su CDN).
+Se necesita JDK 17 o superior, Maven y PostgreSQL.
+
+1. Crear en PostgreSQL la base de datos `tasks_db`.
+2. En `backend/src/main/resources/application.properties`, poner tu usuario, tu contraseña y el puerto de tu PostgreSQL.
+3. En la carpeta `backend`, ejecutar `mvn spring-boot:run`.
+4. Abrir `index.html` en el navegador (requiere internet para cargar Bootstrap desde su CDN).
+
+La API queda en `http://localhost:8080/api/tasks`.
