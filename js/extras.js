@@ -99,24 +99,6 @@ $('#copiaBtn').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
-// Spotify
-function ponerSpotify(enlace) {
-  const m = enlace.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|artist)\/([A-Za-z0-9]+)/);
-  if (!m) return false;
-  const marco = document.createElement('iframe');
-  marco.src = `https://open.spotify.com/embed/${m[1]}/${m[2]}`;
-  marco.height = 152;
-  marco.title = 'Reproductor de Spotify';
-  marco.allow = 'autoplay; encrypted-media';
-  $('#spotifyMarco').replaceChildren(marco);
-  localStorage.setItem('spotify', enlace);
-  return true;
-}
-$('#spotifyBtn').addEventListener('click', () => {
-  if (!ponerSpotify($('#spotifyEnlace').value)) showToast('Pega un enlace de open.spotify.com', 'warning');
-});
-ponerSpotify(localStorage.getItem('spotify') || '');
-
 // Varias canciones del dispositivo, una tras otra
 let turno = 0;
 $('#archivoMusica').addEventListener('change', () => { turno = 0; });

@@ -72,6 +72,46 @@ function createTaskHtml(id, name, description, dueDate, status) {
     </li>`;
 }
 
+// ---------- Backend ----------
+const API_URL = 'http://localhost:8080/api/tasks';
+
+// hace la petición y devuelve el JSON; si el servidor responde con error lanza una excepción
+async function llamarApi(url, opciones = {}) {
+  const respuesta = await fetch(url, opciones);
+
+  if (!respuesta.ok) {
+    throw new Error('El servidor respondió ' + respuesta.status);
+  }
+
+  // el DELETE no devuelve cuerpo, por eso no se puede usar .json() directo
+  const texto = await respuesta.text();
+  return texto ? JSON.parse(texto) : null;
+}
+
+function apiListarTareas() {
+  return llamarApi(API_URL);
+}
+
+function apiCrearTarea(tarea) {
+  return llamarApi(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(tarea)
+  });
+}
+
+function apiActualizarTarea(id, tarea) {
+  return llamarApi(API_URL + '/' + id, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(tarea)
+  });
+}
+
+function apiEliminarTarea(id) {
+  return llamarApi(API_URL + '/' + id, { method: 'DELETE' });
+}
+
 class TaskManager {
   // storage: se puede pasar uno falso para las pruebas; por defecto usa localStorage
   constructor(currentId = 0, storage = null) {
@@ -80,6 +120,7 @@ class TaskManager {
     this.filter = 'todas'; // 'todas' o uno de los estados
     this.storage = storage;
     this.keySuffix = ''; // cada usuario con sesión guarda sus tareas con su propio sufijo
+    this.usaApi = false; // true si las tareas vienen del servidor
   }
 
   get store() {
@@ -227,5 +268,8 @@ class TaskManager {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { TaskManager, createTaskHtml, formatDate, toDateString, getTodayString, escapeHtml };
+  module.exports = {
+    TaskManager, createTaskHtml, formatDate, toDateString, getTodayString, escapeHtml,
+    apiListarTareas, apiCrearTarea, apiActualizarTarea, apiEliminarTarea
+  };
 }

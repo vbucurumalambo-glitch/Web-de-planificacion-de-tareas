@@ -87,16 +87,8 @@ function actualizarSesionEnPantalla() {
     : 'Tu madriguera de ideas';
 }
 
-function recargarTareas() {
-  taskManager.keySuffix = sufijoDeSesion();
-  taskManager.tasks = [];
-  taskManager.currentId = 0;
-  taskManager.load();
-  if (!hasSavedTasks()) {
-    addSampleTasks();
-    taskManager.save();
-  }
-  taskManager.render();
+async function recargarTareas() {
+  await cargarTareas(); // está en index.js
   actualizarSesionEnPantalla();
 }
 

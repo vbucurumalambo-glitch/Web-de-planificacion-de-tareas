@@ -4,16 +4,8 @@
 const taskManager = new TaskManager();
 console.log(taskManager.tasks); // [] antes de cargar lo guardado
 
-taskManager.keySuffix = sufijoDeSesion(); // tareas del usuario con sesión (o las del invitado)
-taskManager.load();
-
-// primera visita: cinco tareas de ejemplo
-if (!hasSavedTasks()) {
-  addSampleTasks();
-  taskManager.save();
-}
-
-taskManager.render();
+// trae las tareas del servidor; si no responde usa el localStorage
+cargarTareas();
 
 // ---------- Elementos ----------
 const newTaskForm = document.querySelector('#newTaskForm');
@@ -42,6 +34,33 @@ const feedbacks = {
   date: document.querySelector('#dateFeedback'),
   status: document.querySelector('#statusFeedback')
 };
+
+// ---------- Cargar tareas ----------
+async function cargarTareas() {
+  taskManager.keySuffix = sufijoDeSesion();
+  taskManager.tasks = [];
+  taskManager.currentId = 0;
+
+  try {
+    taskManager.tasks = await apiListarTareas();
+    taskManager.usaApi = true;
+  } catch (error) {
+    console.warn('No se pudo conectar con el servidor:', error);
+    taskManager.usaApi = false;
+
+    taskManager.load();
+
+    // las tareas de ejemplo solo las ve quien entra sin cuenta
+    if (debeVerEjemplos()) {
+      addSampleTasks();
+      taskManager.save();
+    }
+
+    showToast('No hay conexión con el servidor, se usan las tareas de este navegador.', 'warning');
+  }
+
+  taskManager.render();
+}
 
 // ---------- Fecha: hoy y límites del calendario ----------
 function setDateLimits() {
@@ -166,7 +185,7 @@ taskFilters.addEventListener('click', (event) => {
 });
 
 // ---------- Enviar el formulario ----------
-newTaskForm.addEventListener('submit', function (event) {
+newTaskForm.addEventListener('submit', async function (event) {
   event.preventDefault();
 
   const data = getFormData();
@@ -180,8 +199,28 @@ newTaskForm.addEventListener('submit', function (event) {
 
   hideErrors();
 
-  taskManager.addTask(data.name.trim(), data.description.trim(), data.date, data.status);
-  const saved = taskManager.save();
+  let saved = true;
+
+  if (taskManager.usaApi) {
+    // manda la tarea al servidor y vuelve con su id
+    try {
+      const nueva = await apiCrearTarea({
+        name: data.name.trim(),
+        description: data.description.trim(),
+        dueDate: data.date,
+        status: data.status
+      });
+      taskManager.tasks.push(nueva);
+    } catch (error) {
+      console.error(error);
+      showToast('No se pudo guardar la tarea en el servidor.', 'warning');
+      playChime('error');
+      return;
+    }
+  } else {
+    taskManager.addTask(data.name.trim(), data.description.trim(), data.date, data.status);
+    saved = taskManager.save();
+  }
 
   // si había un filtro activo, se vuelve a "Todas" para que se vea la tarea nueva
   setFilter('todas');
@@ -206,7 +245,7 @@ newTaskForm.addEventListener('submit', function (event) {
 });
 
 // ---------- Botones de la lista (un solo listener) ----------
-tasksList.addEventListener('click', (event) => {
+tasksList.addEventListener('click', async (event) => {
   if (event.target.classList.contains('done-button')) {
     const parentTask = event.target.parentElement;
     const taskId = Number(parentTask.dataset.taskId);
@@ -217,19 +256,51 @@ tasksList.addEventListener('click', (event) => {
     }
 
     // marca como hecha o, si ya lo estaba, vuelve a pendiente
-    task.status = task.status === 'DONE' ? 'PORHACER' : 'DONE';
+    const newStatus = task.status === 'DONE' ? 'PORHACER' : 'DONE';
 
-    warnIfNotSaved(taskManager.save());
+    if (taskManager.usaApi) {
+      // el PUT lleva la tarea completa con el estado nuevo
+      try {
+        const updated = await apiActualizarTarea(taskId, {
+          name: task.name,
+          description: task.description,
+          dueDate: task.dueDate,
+          status: newStatus
+        });
+        task.status = updated.status;
+      } catch (error) {
+        console.error(error);
+        showToast('No se pudo actualizar la tarea en el servidor.', 'warning');
+        return;
+      }
+    } else {
+      task.status = newStatus;
+      warnIfNotSaved(taskManager.save());
+    }
+
     taskManager.render();
   }
 
   if (event.target.classList.contains('delete-button')) {
     const parentTask = event.target.parentElement;
     const taskId = Number(parentTask.dataset.taskId);
+    let saved = true;
 
-    taskManager.deleteTask(taskId);
+    if (taskManager.usaApi) {
+      // primero se borra en el servidor y luego de la lista
+      try {
+        await apiEliminarTarea(taskId);
+      } catch (error) {
+        console.error(error);
+        showToast('No se pudo eliminar la tarea en el servidor.', 'warning');
+        return;
+      }
+      taskManager.deleteTask(taskId);
+    } else {
+      taskManager.deleteTask(taskId);
+      saved = taskManager.save();
+    }
 
-    const saved = taskManager.save();
     taskManager.render();
 
     if (saved) {
@@ -241,6 +312,10 @@ tasksList.addEventListener('click', (event) => {
 });
 
 // ---------- Datos de ejemplo ----------
+function debeVerEjemplos() {
+  return taskManager.keySuffix === '' && !hasSavedTasks();
+}
+
 function hasSavedTasks() {
   try {
     return localStorage.getItem('tasks' + taskManager.keySuffix) !== null;
